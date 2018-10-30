@@ -1,4 +1,4 @@
-Android Studio导入源码比较关键的需要有android.ipr和android.iml这两个文件
+Android Studio导入源码比较关键的需要有android.ipr和android.iml这两个文件，
 
 而这两个文件对于不同android版本不一样，且只有在编译后的源码环境下，才能编译生成，不过不用担心
 
@@ -7,10 +7,9 @@ Android Studio导入源码比较关键的需要有android.ipr和android.iml这�
 ## android.ipr和android.iml生成
 **1. 源码下载与编译**
 
-官方教程：https://source.android.com/setup/build/requirements（建议使用Ubuntu 16.0.4.5 LTS版本）
+官方教程：[https://source.android.com/setup/build/requirements](https://source.android.com/setup/build/requirements)（建议使用Ubuntu 16.0.4.5 LTS版本）
 
 **2. ipr和iml生成**
-
 源码根目录执行如下命令即可
 ```
 source build/envsetup.sh
