@@ -9,8 +9,7 @@ Android Studio导入源码比较关键的需要有android.ipr和android.iml这�
 
 官方教程：[https://source.android.com/setup/build/requirements](https://source.android.com/setup/build/requirements)（建议使用Ubuntu 16.0.4.5 LTS版本）
 
-**2. ipr和iml生成**
-源码根目录执行如下命令即可
+**2. ipr和iml生成**源码根目录执行如下命令即可
 ```
 source build/envsetup.sh
 mmm development/tools/idegen/
