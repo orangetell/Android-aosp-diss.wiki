@@ -4,6 +4,8 @@ Android Studio导入源码比较关键的需要有android.ipr和android.iml这�
 
 在[aosp-for-as](https://github.com/orangetell/Android-aosp-diss/tree/master/aosp-for-as)这里你可以找到已经准备好的5.0.1到9.0.0所有版本所需的文件
 
+(注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
+
 ## android.ipr和android.iml生成
 **1. 源码下载与编译**
 
@@ -36,4 +38,21 @@ mmm development/tools/idegen/
 
 **2. 使用AS打开android.ipr文件，然后耐心等待加载完成（一个小时左右）**
 
-**3. 配置SDK相关环境变量 **
+**3. 配置SDK相关环境变量** 
+
+打开 Module Settings 会有一个Problems提示
+
+![](imgs/img1.png)
+
+根据提示点击打开，并修改 Project SDK 为 Android API 28 Platform (这里我导入的是Android9.0的源码，并且是使用jdk8编译的)
+，点击Apply应用即可 
+
+(注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
+
+![](imgs/img2.png)
+
+点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(ANdroid API 28 Platform) 
+
+![](imgs/img21.jpg)
+
+
