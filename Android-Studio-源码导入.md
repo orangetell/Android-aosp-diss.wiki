@@ -44,18 +44,14 @@ mmm development/tools/idegen/
 
 ![](imgs/img1.png)
 
-根据提示点击打开，并修改 Project SDK 为 Android API 28 Platform (这里我导入的是Android9.0的源码，并且是使用jdk8编译的)
+根据提示点击打开，并修改 Project SDK 为 1.8(java version "1.8.0_152-release") (这里我导入的是Android9.0的源码，并且是使用jdk8编译的)
 ，点击Apply应用即可 
 
 (注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
 
-![](imgs/img2.png)
-
-点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(ANdroid API 28 Platform) 
-
 ![](imgs/img21.jpg)
 
-删除 <Module source> 和 1.8(java version "1.8.0_152-release")以外所有的内容
+点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(1.8) ，并删除 <Module source> 和 1.8(java version "1.8.0_152-release")以外所有的内容
 
 ![](imgs/img22.jpg)
 
