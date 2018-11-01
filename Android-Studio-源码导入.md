@@ -36,7 +36,7 @@ mmm development/tools/idegen/
 
 **2. 使用AS打开android.ipr文件，然后耐心等待加载完成（一个小时左右）**
 
-**3. 配置SDK相关环境变量 **
+**3. 配置SDK相关环境变量** 
 
 打开 Module Settings 会有一个Problems提示
 
