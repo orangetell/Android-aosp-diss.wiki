@@ -34,4 +34,6 @@ mmm development/tools/idegen/
 
 /test/、/cts/、/out/、/platform_testing/、/prebuilts/（可选）
 
-**2. 使用AS打开android.ipr文件，然后耐心等待加载完成即可。** 11：19
+**2. 使用AS打开android.ipr文件，然后耐心等待加载完成（一个小时左右）**
+
+**3. 配置SDK相关环境变量 **
