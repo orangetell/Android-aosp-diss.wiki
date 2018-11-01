@@ -21,11 +21,12 @@ mmm development/tools/idegen/
 ```
 
 ## Android Studio 配置与导入
+
 **1. 编辑android.iml文件，去掉一些不需要的代码**
 
 将不需要的代码 sourceFolder 改成 excludeFolder，例如：
 
-<sourceFolder url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
+将<sourceFolder url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
 
 改为
 
