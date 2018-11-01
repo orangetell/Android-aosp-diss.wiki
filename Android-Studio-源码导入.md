@@ -4,6 +4,8 @@ Android Studio导入源码比较关键的需要有android.ipr和android.iml这�
 
 在[aosp-for-as](https://github.com/orangetell/Android-aosp-diss/tree/master/aosp-for-as)这里你可以找到已经准备好的5.0.1到9.0.0所有版本所需的文件
 
+(注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
+
 ## android.ipr和android.iml生成
 **1. 源码下载与编译**
 
