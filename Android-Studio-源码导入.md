@@ -21,3 +21,15 @@ mmm development/tools/idegen/
 ```
 
 ## Android Studio 配置与导入
+**1. 编辑android.iml文件，去掉一些不需要的代码**
+
+将不需要的代码 sourceFolder 改成 excludeFolder，例如：
+<sourceFolder url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
+改为
+<**excludeFolder** url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
+
+下面列了我们不需要的代码：
+
+/test/、/cts/、/out/、/platform_testing/、/prebuilts/（可选）
+
+**2. 使用AS打开android.ipr文件，然后等待加载完成即可。11：19
