@@ -37,3 +37,17 @@ mmm development/tools/idegen/
 **2. 使用AS打开android.ipr文件，然后耐心等待加载完成（一个小时左右）**
 
 **3. 配置SDK相关环境变量 **
+
+打开 Module Settings 会有一个Problems提示
+
+![](imgs/img1.png)
+
+根据提示点击打开，并修改 Project SDK 为 Android API 28 Platform (这里我导入的是Android9.0的源码，并且是使用jdk8编译的)
+
+(注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
+
+![](imgs/img1.png)
+
+![](imgs/img21.jpg)
+
+
