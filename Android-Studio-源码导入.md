@@ -51,7 +51,7 @@ mmm development/tools/idegen/
 
 ![](imgs/img21.jpg)
 
-点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(1.8) ，并删除 <Module source> 和 1.8(java version "1.8.0_152-release")以外所有的内容
+点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(1.8) ，并删除 Module source 和 1.8(java version "1.8.0_152-release")以外所有的内容
 
 ![](imgs/img22.jpg)
 
