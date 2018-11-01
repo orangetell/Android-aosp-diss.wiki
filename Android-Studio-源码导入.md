@@ -34,7 +34,7 @@ mmm development/tools/idegen/
 
 下面列了我们不需要的代码：
 
-/test/、/cts/、/out/、/platform_testing/、/prebuilts/（可选）
+/test/、/cts/、/out/、/platform_testing/、/prebuilts/（可选）、/external/autotest/、
 
 **2. 使用AS打开android.ipr文件，然后耐心等待加载完成（一个小时左右）**
 
@@ -54,5 +54,10 @@ mmm development/tools/idegen/
 点击 Modules -> Dependencies 确认 Module SDK 为 Project SDK(ANdroid API 28 Platform) 
 
 ![](imgs/img21.jpg)
+
+删除 <Module source> 和 1.8(java version "1.8.0_152-release")以外所有的内容
+
+![](imgs/img22.jpg)
+
 
 
