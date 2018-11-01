@@ -26,7 +26,7 @@ mmm development/tools/idegen/
 
 将不需要的代码 sourceFolder 改成 excludeFolder，例如：
 
-将<sourceFolder url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
+将<**sourceFolder** url="file://$MODULE_DIR$/./art/test/004-JniTest/src" isTestSource="true"/>
 
 改为
 
