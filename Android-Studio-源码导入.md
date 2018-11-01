@@ -46,7 +46,7 @@ mmm development/tools/idegen/
 
 (注：6.0以及6.0以上是使用jdk8进行编译的，5.0和5.1只能使用jdk7)
 
-![](imgs/img1.png)
+![](imgs/img2.png)
 
 ![](imgs/img21.jpg)
 
