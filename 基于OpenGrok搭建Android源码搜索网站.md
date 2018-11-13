@@ -21,25 +21,29 @@
 那么在/var/opengrok下面分别创建相关目录，并且每个目录下面需要创建 data, etc, log, src 四个子目录
 
 ### 3. 修改/opt/opengrok/bin/OpenGrok脚本
-**在OPENGROK_INSTANCE_BASE后添加下面加粗部分的代码**
+**在OPENGROK_INSTANCE_BASE后LOGGER_CONFIG_FILE前添加下面代码**
 
 ```
 OPENGROK_INSTANCE_BASE="${OPENGROK_INSTANCE_BASE:/var/opengrok}"
-**OPENGROK_WEBAPP_NAME="${OPENGROK_WEBAPP_NAME:-source}"**
+
+#添加OPENGROK_WEBAPP_NAME变量
+OPENGROK_WEBAPP_NAME="${OPENGROK_WEBAPP_NAME:-source}"
 #指定android版本的缓存目录，见第二步创建的
-**TEMP_NAME_XX="android-5.0.0_r1"**
-**echo "params    ${TEMP_NAME_XX}"**
-**if [ ${TEMP_NAME_XX} ]**
-**then**
-    **OPENGROK_INSTANCE_BASE="/var/opengrok/${TEMP_NAME_XX}"**
-    **OPENGROK_WEBAPP_NAME="${TEMP_NAME_XX}"**
-**fi**
+TEMP_NAME_XX="android-5.0.0_r1"
+echo "params    ${TEMP_NAME_XX}"
+if [ ${TEMP_NAME_XX} ]
+then
+    OPENGROK_INSTANCE_BASE="/var/opengrok/${TEMP_NAME_XX}"
+    **OPENGROK_WEBAPP_NAME="${TEMP_NAME_XX}"
+fi
+
+
 LOGGER_CONFIG_FILE="logging.properties"
 echo "OPENGROK_INSTANCE_BASE : ${OPENGROK_INSTANCE_BASE}"
 echo "OPENGROK_WEBAPP_NAME : ${OPENGROK_WEBAPP_NAME}"
 ```
 
-**在StdInvocation下添加下面加粗部分的代码**
+**在StdInvocation下添加下面代码-w "${OPENGROK_WEBAPP_NAME}" **
 
 ```
 StdInvocation()
@@ -52,7 +56,7 @@ StdInvocation()
         ${WEBAPP_CONTEXT}       \
         -s "${SRC_ROOT}"        \
         -d "${DATA_ROOT}"       \
-       ** -w "${OPENGROK_WEBAPP_NAME}"    \**
+        -w "${OPENGROK_WEBAPP_NAME}"    \
         "${@}"
 }
 ```
