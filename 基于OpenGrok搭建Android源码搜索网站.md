@@ -95,9 +95,9 @@ ln -s /home/orange/partp/oaosp/android-5.0.1_r1 /var/opengrok/android-5.0.1_r1/s
   </context-param>
 ```
 
-### 8. 使用android-6.0.1_r46重复3-7步骤
+### 8. 使用android-6.0.1_r46重复3-7步骤（7.0、8.0、9.0源码同理）
 
-修改3步骤中的TEMP_NAME_XX="android-5.0.1_r1"值为TEMP_NAME_XX="android-6.0.1_r46"，并一次操作上面4-7步骤，即可创建android-6.0.1_r46的索引网站。（7.0、8.0、9.0源码同上面操作）
+修改3步骤中的TEMP_NAME_XX="android-5.0.1_r1"值为TEMP_NAME_XX="android-6.0.1_r46"，并一次操作上面4-7步骤，即可创建android-6.0.1_r46的索引网站。
 
 ### 9. 全部索引创建完成之后，重启tomcat8
 
