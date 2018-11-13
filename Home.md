@@ -6,4 +6,4 @@
 
 **Android Studio 源码导入** （[点击一览](https://github.com/orangetell/Android-aosp-diss/wiki/Android-Studio-%E6%BA%90%E7%A0%81%E5%AF%BC%E5%85%A5)）
 
-**OpenGrok 构建本地源码网站** （[点击一览](https://github.com/orangetell/Android-aosp-diss/wiki/%E5%9F%BA%E4%BA%8EOpenGrok%E6%90%AD%E5%BB%BAAndroid%E6%BA%90%E7%A0%81%E6%90%9C%E7%B4%A2%E7%BD%91%E7%AB%99)）
+**基于OpenGrok搭建Android源码搜索网站** （[点击一览](https://github.com/orangetell/Android-aosp-diss/wiki/%E5%9F%BA%E4%BA%8EOpenGrok%E6%90%AD%E5%BB%BAAndroid%E6%BA%90%E7%A0%81%E6%90%9C%E7%B4%A2%E7%BD%91%E7%AB%99)）
