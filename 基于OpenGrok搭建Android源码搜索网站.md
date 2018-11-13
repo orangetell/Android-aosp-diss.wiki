@@ -43,7 +43,7 @@ echo "OPENGROK_INSTANCE_BASE : ${OPENGROK_INSTANCE_BASE}"
 echo "OPENGROK_WEBAPP_NAME : ${OPENGROK_WEBAPP_NAME}"
 ```
 
-**在StdInvocation下添加下面代码-w "${OPENGROK_WEBAPP_NAME}" **
+**在StdInvocation下添加下面代码-w "${OPENGROK_WEBAPP_NAME}"**
 
 ```
 StdInvocation()
