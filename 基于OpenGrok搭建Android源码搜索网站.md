@@ -8,35 +8,35 @@
 4. 下载并安装java8 和 tomcat8
 
 ## 部署opengrok
-1. 启动tomcat8
+### 1. 启动tomcat8
 
 ```
 /etc/init.d/tomcat8 start
 ```
 
-2. 解压下载好的opengrok到 /opt/opengrok 目录下，并创建源码缓存目录
+### 2. 解压下载好的opengrok到 /opt/opengrok 目录下，并创建源码缓存目录
 
 这里我下载了android-5.0.1_r1, android-6.0.1_r46, android-7.1.2_r36, android-8.1.0_r7, android-9.0.0_r9几个分支源码
 
 那么在/var/opengrok下面分别创建相关目录，并且每个目录下面需要创建 data, etc, log, src 四个子目录
 
-3. 修改/opt/opengrok/bin/OpenGrok脚本
+### 3. 修改/opt/opengrok/bin/OpenGrok脚本
 **在OPENGROK_INSTANCE_BASE后添加下面加粗部分的代码**
 
 ```
-    OPENGROK_INSTANCE_BASE="${OPENGROK_INSTANCE_BASE:/var/opengrok}"
-    **OPENGROK_WEBAPP_NAME="${OPENGROK_WEBAPP_NAME:-source}"**
-    #指定android版本的缓存目录，见第二步创建的
-    **TEMP_NAME_XX="android-5.0.0_r1"**
-    **echo "params    ${TEMP_NAME_XX}"**
-    **if [ ${TEMP_NAME_XX} ]**
-    **then**
-        **OPENGROK_INSTANCE_BASE="/var/opengrok/${TEMP_NAME_XX}"**
-        **OPENGROK_WEBAPP_NAME="${TEMP_NAME_XX}"**
-    **fi**
-    LOGGER_CONFIG_FILE="logging.properties"
-    echo "OPENGROK_INSTANCE_BASE : ${OPENGROK_INSTANCE_BASE}"
-    echo "OPENGROK_WEBAPP_NAME : ${OPENGROK_WEBAPP_NAME}"
+OPENGROK_INSTANCE_BASE="${OPENGROK_INSTANCE_BASE:/var/opengrok}"
+**OPENGROK_WEBAPP_NAME="${OPENGROK_WEBAPP_NAME:-source}"**
+#指定android版本的缓存目录，见第二步创建的
+**TEMP_NAME_XX="android-5.0.0_r1"**
+**echo "params    ${TEMP_NAME_XX}"**
+**if [ ${TEMP_NAME_XX} ]**
+**then**
+    **OPENGROK_INSTANCE_BASE="/var/opengrok/${TEMP_NAME_XX}"**
+    **OPENGROK_WEBAPP_NAME="${TEMP_NAME_XX}"**
+**fi**
+LOGGER_CONFIG_FILE="logging.properties"
+echo "OPENGROK_INSTANCE_BASE : ${OPENGROK_INSTANCE_BASE}"
+echo "OPENGROK_WEBAPP_NAME : ${OPENGROK_WEBAPP_NAME}"
 ```
 
 **在StdInvocation下添加下面加粗部分的代码**
@@ -57,7 +57,7 @@ StdInvocation()
 }
 ```
 
-4. 执行发布和创建索引命令
+### 4. 执行发布和创建索引命令
 
 ```
 # 发布
@@ -70,15 +70,19 @@ ln -s /home/orange/partp/oaosp/android-5.0.1_r1 /var/opengrok/android-5.0.1_r1/s
 ./OpenGrok index
 ```
 
-5. 复制 /opt/opengrok/lib/source.war 到 /var/lib/tomcat8/webapps/目录下，并重命名为android-5.0.1_r1.war
+### 5. 部署war包
 
-6. 重启tomcat8
+复制 /opt/opengrok/lib/source.war 到 /var/lib/tomcat8/webapps/目录下，并重命名为android-5.0.1_r1.war
+
+### 6. 重启tomcat8
 
 ```
 /etc/init.d/tomcat8 restart
 ```
 
-7. 在/var/lib/tomcat8/webapps/目录下面会出现一个android-5.0.1_r1目录，修改android-5.0.1_r1/WEB-INF/web.xml中的CONFIGURATION的param-value值为下面android-5.0.1_r1的缓存配置文件地址，见下面加粗部分
+### 7. 修改部署好的源码配置
+
+在/var/lib/tomcat8/webapps/目录下面会出现一个android-5.0.1_r1目录，修改android-5.0.1_r1/WEB-INF/web.xml中的CONFIGURATION的param-value值为下面android-5.0.1_r1的缓存配置文件地址，见下面加粗部分
 
 ```
  <context-param>
@@ -88,14 +92,18 @@ ln -s /home/orange/partp/oaosp/android-5.0.1_r1 /var/opengrok/android-5.0.1_r1/s
   </context-param>
 ```
 
-8. 使用android-6.0.1_r46重复3-7步骤
+### 8. 使用android-6.0.1_r46重复3-7步骤
 
 修改3步骤中的TEMP_NAME_XX="android-5.0.1_r1"值为TEMP_NAME_XX="android-6.0.1_r46"，并一次操作上面4-7步骤，即可创建android-6.0.1_r46的索引网站。（7.0、8.0、9.0源码同上面操作）
 
-9. 全部索引创建完成之后，重启tomcat8，在浏览器中打开网址 http://localhost:8080/android-5.0.1_r1即可浏览5.0.1的的代码，同理
-http://localhost:8080/android-6.0.1_r46等可以浏览6.0、7.0、8.0、9.0的源码
+### 9. 全部索引创建完成之后，重启tomcat8
 
-10. 为了方便，我们可以修改/var/lib/tomcat8/webapps/ROOT目录下的index.html文件，修改为如下内容，我们就可以通过 http://localhost:8080 直接浏览各个版本的源码网站了
+在浏览器中打开网址 http://localhost:8080/android-5.0.1_r1 即可浏览5.0.1的的代码，同理
+http://localhost:8080/android-6.0.1_r46 等可以浏览6.0、7.0、8.0、9.0的源码
+
+### 10. 修改index.html
+
+为了方便，我们可以修改/var/lib/tomcat8/webapps/ROOT目录下的index.html文件，修改为如下内容，我们就可以通过 http://localhost:8080 直接浏览各个版本的源码网站了
 
 ```
 <!DOCTYPE HTML>
