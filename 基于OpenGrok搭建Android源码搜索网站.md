@@ -85,13 +85,13 @@ ln -s /home/orange/partp/oaosp/android-5.0.1_r1 /var/opengrok/android-5.0.1_r1/s
 
 ### 7. 修改部署好的源码配置
 
-在/var/lib/tomcat8/webapps/目录下面会出现一个android-5.0.1_r1目录，修改android-5.0.1_r1/WEB-INF/web.xml中的CONFIGURATION的param-value值为下面android-5.0.1_r1的缓存配置文件地址，见下面加粗部分
+在/var/lib/tomcat8/webapps/目录下面会出现一个android-5.0.1_r1目录，修改android-5.0.1_r1/WEB-INF/web.xml中的CONFIGURATION的param-value值为下面android-5.0.1_r1的缓存配置文件地址，如下
 
 ```
  <context-param>
     <description>Full path to the configuration file where OpenGrok can read its configuration</description>
     <param-name>CONFIGURATION</param-name>
-    <param-value>**/var/opengrok/android-5.0.1_r1/etc/configuration.xml**</param-value>
+    <param-value>/var/opengrok/android-5.0.1_r1/etc/configuration.xml</param-value>
   </context-param>
 ```
 
